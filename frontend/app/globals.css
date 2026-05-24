@@ -1,0 +1,286 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─────────────────────────────────────────────
+   DESIGN TOKENS — Dark mode only (QueryPilot)
+   Inspired by: Linear, Vercel, Datadog
+───────────────────────────────────────────── */
+@layer base {
+  :root {
+    /* Force dark mode — QueryPilot is dark-only */
+    color-scheme: dark;
+
+    /* ── Core backgrounds ── */
+    --background: 220 13% 7%;          /* #0e0f11  deepest bg */
+    --foreground: 220 10% 92%;         /* #e8e9ec  primary text */
+
+    /* ── Cards & surfaces ── */
+    --card: 220 12% 10%;               /* #151619  card bg */
+    --card-foreground: 220 10% 92%;
+
+    --popover: 220 12% 10%;
+    --popover-foreground: 220 10% 92%;
+
+    /* ── Borders & inputs ── */
+    --border: 220 10% 18%;             /* #262830  subtle border */
+    --input: 220 12% 13%;              /* #1a1c21  input bg */
+    --ring: 217 91% 60%;               /* focus ring = brand */
+
+    /* ── Brand (electric blue) ── */
+    --brand: 217 91% 60%;              /* #4f8ef7  primary accent */
+    --brand-foreground: 220 13% 7%;
+    --brand-muted: 217 40% 20%;        /* subtle brand tint */
+
+    /* ── Primary / Secondary ── */
+    --primary: 217 91% 60%;
+    --primary-foreground: 220 13% 7%;
+
+    --secondary: 220 10% 14%;
+    --secondary-foreground: 220 10% 72%;
+
+    /* ── Muted ── */
+    --muted: 220 10% 14%;
+    --muted-foreground: 220 8% 48%;    /* #717480  subdued text */
+
+    /* ── Accent ── */
+    --accent: 220 10% 16%;
+    --accent-foreground: 220 10% 85%;
+
+    /* ── Destructive ── */
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 98%;
+
+    /* ── Semantic: Success / Warning / Danger / Info ── */
+    --success: 142 71% 45%;            /* #22c55e  green */
+    --success-foreground: 142 60% 10%;
+    --success-muted: 142 40% 12%;
+
+    --warning: 38 92% 50%;             /* #f59e0b  amber */
+    --warning-foreground: 38 80% 10%;
+    --warning-muted: 38 50% 12%;
+
+    --danger: 0 72% 51%;               /* #ef4444  red */
+    --danger-foreground: 0 60% 10%;
+    --danger-muted: 0 40% 12%;
+
+    --info: 199 89% 48%;               /* #0ea5e9  cyan */
+    --info-foreground: 199 60% 10%;
+    --info-muted: 199 40% 12%;
+
+    /* ── Border radius ── */
+    --radius: 0.625rem;                 /* 10px base */
+
+    /* ── Fonts (injected by Next.js) ── */
+    --font-geist-sans: "Geist", system-ui, sans-serif;
+    --font-geist-mono: "Geist Mono", ui-monospace, monospace;
+  }
+}
+
+/* ─────────────────────────────────────────────
+   BASE RESETS
+───────────────────────────────────────────── */
+@layer base {
+  * {
+    @apply border-border;
+    box-sizing: border-box;
+  }
+
+  html {
+    @apply bg-background text-foreground;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-feature-settings: "cv11", "ss01", "ss03";
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+    min-height: 100vh;
+  }
+
+  /* Consistent scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-border rounded-full;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--muted-foreground) / 0.4);
+  }
+
+  /* Selection color */
+  ::selection {
+    background: hsl(var(--brand) / 0.3);
+    color: hsl(var(--foreground));
+  }
+
+  /* Code / pre */
+  code, pre, kbd {
+    @apply font-mono;
+  }
+}
+
+/* ─────────────────────────────────────────────
+   COMPONENT UTILITIES
+───────────────────────────────────────────── */
+@layer components {
+
+  /* Glass card — used for panels */
+  .glass-card {
+    @apply bg-card border border-border rounded-xl;
+    box-shadow: 0 1px 3px 0 hsl(0 0% 0% / 0.4), 0 0 0 1px hsl(var(--border));
+  }
+
+  /* Subtle grid background pattern */
+  .bg-grid {
+    background-image:
+      linear-gradient(hsl(var(--border) / 0.3) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(var(--border) / 0.3) 1px, transparent 1px);
+    background-size: 28px 28px;
+  }
+
+  /* Glow indicator dot */
+  .glow-dot {
+    @apply rounded-full;
+    box-shadow: 0 0 6px 2px currentColor;
+  }
+
+  /* Metric card value — large tabular number */
+  .metric-value {
+    @apply font-mono text-2xl font-semibold tabular-nums tracking-tight;
+  }
+
+  /* Status badge base */
+  .status-badge {
+    @apply inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium;
+  }
+
+  /* Shimmer loading skeleton */
+  .skeleton {
+    @apply rounded-md bg-muted;
+    background: linear-gradient(
+      90deg,
+      hsl(var(--muted)) 25%,
+      hsl(var(--accent)) 50%,
+      hsl(var(--muted)) 75%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 1.8s linear infinite;
+  }
+
+  /* Execution node — base */
+  .exec-node {
+    @apply flex items-center gap-2 px-3 py-2 rounded-lg border text-sm font-medium transition-all duration-300;
+  }
+  .exec-node-default {
+    @apply exec-node bg-secondary border-border text-muted-foreground;
+  }
+  .exec-node-active {
+    @apply exec-node bg-card border-brand text-brand;
+    box-shadow: 0 0 10px 2px hsl(var(--brand) / 0.2);
+  }
+  .exec-node-danger {
+    @apply exec-node bg-danger-muted border-danger text-danger;
+    box-shadow: 0 0 10px 2px hsl(var(--danger) / 0.2);
+  }
+  .exec-node-success {
+    @apply exec-node bg-success-muted border-success text-success;
+    box-shadow: 0 0 10px 2px hsl(var(--success) / 0.2);
+  }
+
+  /* Diff line colors */
+  .diff-removed {
+    @apply bg-danger-muted border-l-2 border-l-danger text-danger-foreground;
+  }
+  .diff-added {
+    @apply bg-success-muted border-l-2 border-l-success text-success-foreground;
+  }
+  .diff-unchanged {
+    @apply text-muted-foreground;
+  }
+
+  /* Brand button glow */
+  .btn-brand {
+    @apply bg-brand text-brand-foreground font-medium rounded-lg px-4 py-2 text-sm
+           transition-all duration-200 hover:brightness-110 active:scale-[0.98];
+    box-shadow: 0 0 12px 2px hsl(var(--brand) / 0.25);
+  }
+  .btn-brand:hover {
+    box-shadow: 0 0 20px 4px hsl(var(--brand) / 0.35);
+  }
+}
+
+/* ─────────────────────────────────────────────
+   MONACO EDITOR OVERRIDES
+───────────────────────────────────────────── */
+.monaco-editor,
+.monaco-editor-background,
+.monaco-editor .margin {
+  background-color: hsl(var(--card)) !important;
+}
+
+.monaco-editor .cursors-layer .cursor {
+  border-color: hsl(var(--brand)) !important;
+}
+
+.monaco-editor .selected-text {
+  background: hsl(var(--brand) / 0.2) !important;
+}
+
+.monaco-editor .line-numbers {
+  color: hsl(var(--muted-foreground)) !important;
+}
+
+/* Monaco scrollbar */
+.monaco-editor .scroll-decoration {
+  box-shadow: none !important;
+}
+.monaco-scrollable-element > .scrollbar > .slider {
+  background: hsl(var(--border)) !important;
+  border-radius: 3px !important;
+}
+
+/* ─────────────────────────────────────────────
+   UTILITY — Keyframes not in Tailwind
+───────────────────────────────────────────── */
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position:  200% 0; }
+}
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* ─────────────────────────────────────────────
+   LAYOUT HELPERS
+───────────────────────────────────────────── */
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .text-gradient-brand {
+    background: linear-gradient(135deg, hsl(var(--brand)), hsl(var(--info)));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .border-gradient {
+    border: 1px solid transparent;
+    background-clip: padding-box;
+  }
+  /* Hide scrollbar but keep scrollable */
+  .scrollbar-hidden {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .scrollbar-hidden::-webkit-scrollbar {
+    display: none;
+  }
+}
